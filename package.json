@@ -1,0 +1,22 @@
+{
+  "name": "mark",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.11.0",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @mark/desktop dev",
+    "dev:preview": "pnpm --filter @mark/desktop dev:preview",
+    "dev:api": "cd apps/api && ./mvnw spring-boot:run",
+    "build": "pnpm --filter @mark/desktop build",
+    "test": "pnpm --filter @mark/desktop test",
+    "test:api": "cd apps/api && ./mvnw test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2"
+  }
+}
