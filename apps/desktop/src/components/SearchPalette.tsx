@@ -1,5 +1,3 @@
-import { FeedbackMessage } from './ui/FeedbackMessage';
-import { IconButton } from './ui/IconButton';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { useShell } from '../contexts/ShellContext';
@@ -7,6 +5,9 @@ import { useMarkActions, useMarks } from '../contexts/MarksContext';
 import { useWorkspace, useWorkspaceDispatch } from '../contexts/WorkspaceContext';
 import { useComposing } from '../hooks/useComposing';
 import { focusWithoutScroll } from '../lib/focus';
+import { Button } from './ui/Button';
+import { FeedbackMessage } from './ui/FeedbackMessage';
+import { Input } from './ui/Input';
 
 export const SearchPalette = () => {
   const { expanded } = useShell();
@@ -98,8 +99,9 @@ const SearchDialog = () => {
     >
       <div className="palette-input">
         <Search size={16} />
-        <input
+        <Input
           ref={inputRef}
+          type="search"
           role="combobox"
           aria-label="맥락 검색"
           aria-autocomplete="list"
@@ -130,9 +132,7 @@ const SearchDialog = () => {
             }
           }}
         />
-        <IconButton aria-label="검색 닫기" onClick={close}>
-          <X size={15} />
-        </IconButton>
+        <Button variant="icon" aria-label="검색 닫기" onClick={close} icon={<X size={15} />} />
       </div>
       <div id="search-results" className="palette-results" role="listbox" aria-label="검색 결과">
         {matches.map((mark, index) => (

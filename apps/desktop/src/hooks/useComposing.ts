@@ -2,7 +2,6 @@ import { useCallback, useMemo, useRef } from 'react';
 
 type ImeEvent = {
   isComposing?: boolean;
-  keyCode?: number;
   nativeEvent?: { isComposing?: boolean };
 };
 
@@ -20,7 +19,7 @@ export const useComposing = () => {
   const active = useCallback(
     (event?: ImeEvent) =>
       composing.current ||
-      Boolean(event?.isComposing || event?.nativeEvent?.isComposing || event?.keyCode === 229),
+      Boolean(event?.isComposing || event?.nativeEvent?.isComposing),
     [],
   );
 

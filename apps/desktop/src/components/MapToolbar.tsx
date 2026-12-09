@@ -1,8 +1,8 @@
-import { IconButton } from './ui/IconButton';
 import { ArrowLeft, Minus, Plus, Search } from 'lucide-react';
 import { useMarks } from '../contexts/MarksContext';
 import { useWorkspace, useWorkspaceDispatch } from '../contexts/WorkspaceContext';
 import { searchShortcut } from '../lib/platform';
+import { Button } from './ui/Button';
 
 type Props = {
   zoom: number;
@@ -16,37 +16,38 @@ export const MapToolbar = ({ zoom, onZoom }: Props) => {
 
   return (
     <div className="map-toolbar">
-      <button
+      <Button
+        icon={selectedId ? <ArrowLeft size={13} /> : undefined}
         className="breadcrumb"
         disabled={pending || !selectedId}
         onClick={() => dispatch({ type: 'select', id: null })}
       >
-        {selectedId && <ArrowLeft size={13} />}나의 맥락
-      </button>
+        나의 맥락
+      </Button>
       <span>{selectedId ? '부모와 직접 연결한 맥락' : '최상위 맥락'}</span>
       <div className="zoom-controls">
-        <IconButton
+        <Button
+          variant="icon"
           disabled={pending}
           aria-label={`맥락 검색 (${searchShortcut})`}
           title={`맥락 검색 · ${searchShortcut}`}
           onClick={() => dispatch({ type: 'search', open: true })}
-        >
-          <Search size={14} />
-        </IconButton>
-        <IconButton
+          icon={<Search size={14} />}
+        />
+        <Button
+          variant="icon"
           aria-label="지도 축소"
           disabled={zoom <= 0.8}
           onClick={() => onZoom(Math.max(0.8, zoom - 0.1))}
-        >
-          <Minus size={13} />
-        </IconButton>
-        <IconButton
+          icon={<Minus size={13} />}
+        />
+        <Button
+          variant="icon"
           aria-label="지도 확대"
           disabled={zoom >= 1.4}
           onClick={() => onZoom(Math.min(1.4, zoom + 0.1))}
-        >
-          <Plus size={13} />
-        </IconButton>
+          icon={<Plus size={13} />}
+        />
       </div>
     </div>
   );

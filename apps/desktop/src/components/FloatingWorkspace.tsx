@@ -1,4 +1,3 @@
-import { IconButton } from './ui/IconButton';
 import { useCallback, useEffect, useRef } from 'react';
 import type { CSSProperties } from 'react';
 import { ChevronDown } from 'lucide-react';
@@ -12,6 +11,7 @@ import { isSearchShortcut } from '../lib/platform';
 import { MarkWidget } from './MarkWidget';
 import { MindMap } from './MindMap';
 import { SearchPalette } from './SearchPalette';
+import { Button } from './ui/Button';
 
 export const FloatingWorkspace = () => {
   const { searchOpen, composerOpen } = useWorkspace();
@@ -26,27 +26,28 @@ export const FloatingWorkspace = () => {
   const widgetRef = useRef<HTMLDivElement>(null);
   const ime = useComposing();
 
+  const handleShortcut = useCallback((event: KeyboardEvent) => {
+    if (event.defaultPrevented || ime.active(event)) return;
+    if (isSearchShortcut(event)) {
+      event.preventDefault();
+      if (!isSaving()) dispatch({ type: 'search', open: true });
+    } else if (event.key === 'Escape' && !searchOpen) {
+      event.preventDefault();
+      if (composerOpen) {
+        if (isSaving()) return;
+
+        dispatch({ type: 'composer', open: false });
+        focusWithoutScroll(panelRef.current?.querySelector<HTMLButtonElement>('.center-node'));
+      } else shell.collapse();
+    }
+  }, [ime, isSaving, dispatch, searchOpen, composerOpen, shell.collapse]);
+
   useEffect(() => {
     if (!shell.expanded) return;
 
-    const shortcut = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || ime.active(event)) return;
-      if (isSearchShortcut(event)) {
-        event.preventDefault();
-        if (!isSaving()) dispatch({ type: 'search', open: true });
-      } else if (event.key === 'Escape' && !searchOpen) {
-        event.preventDefault();
-        if (composerOpen) {
-          if (isSaving()) return;
-
-          dispatch({ type: 'composer', open: false });
-          focusWithoutScroll(panelRef.current?.querySelector<HTMLButtonElement>('.center-node'));
-        } else shell.collapse();
-      }
-    };
-    document.addEventListener('keydown', shortcut);
-    return () => document.removeEventListener('keydown', shortcut);
-  }, [shell.expanded, shell.collapse, searchOpen, composerOpen, dispatch, isSaving, ime]);
+    document.addEventListener('keydown', handleShortcut);
+    return () => document.removeEventListener('keydown', handleShortcut);
+  }, [shell.expanded, handleShortcut]);
 
   return (
     <ShellContext.Provider value={{ expanded: shell.expanded, collapse: shell.collapse }}>
@@ -93,13 +94,13 @@ export const FloatingWorkspace = () => {
         >
           <div className="panel-grip">
             <span aria-hidden="true" />
-            <IconButton
+            <Button
+              variant="icon"
               onClick={shell.collapse}
               aria-label="mark 접기"
               title="접기"
-            >
-              <ChevronDown size={16} />
-            </IconButton>
+               icon={<ChevronDown size={16} />}
+            />
           </div>
           <div className="shell">
             <MindMap />

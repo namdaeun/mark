@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import type { PointerEvent } from 'react';
 import type { ShellBridge } from '../types/shell';
 import { useFloatingShell } from '../hooks/useFloatingShell';
+import { Button } from './ui/Button';
 
 type Point = { x: number; y: number };
 type Props = {
@@ -63,7 +64,7 @@ export const MarkWidget = ({ expanded = false, onToggle, onMove, native }: Props
   };
 
   return (
-    <button
+    <Button
       className="mark-widget"
       type="button"
       aria-label="mark 맥락 열기"
@@ -99,7 +100,7 @@ export const MarkWidget = ({ expanded = false, onToggle, onMove, native }: Props
       }}
     >
       <img src="/brand/mark-wordmark.png" alt="" draggable={false} />
-    </button>
+    </Button>
   );
 };
 

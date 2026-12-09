@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Check, Copy, Pencil } from 'lucide-react';
 import type { Mark } from '../types/mark';
 import { copyMark } from '../services/markRepository';
+import { Button } from './ui/Button';
 
 type Props = {
   mark: Mark;
@@ -37,19 +38,22 @@ export const ContextDetail = ({ mark, locked, editing, onEdit, onError }: Props)
           </div>
         </details>
         <div className="detail-actions">
-          <button
+          <Button
             type="button"
-            className="text-button"
+            variant="text"
             disabled={locked || editing}
             onClick={onEdit}
+              icon={<Pencil size={12} />}
           >
-            <Pencil size={12} />
             수정
-          </button>
-          <button type="button" className="text-button" onClick={copy}>
-            {copied ? <Check size={12} /> : <Copy size={12} />}
+          </Button>
+          <Button
+            variant="text"
+            onClick={copy}
+            icon={copied ? <Check size={12} /> : <Copy size={12} />}
+          >
             <span role="status">{copied ? '복사했어요' : 'Markdown'}</span>
-          </button>
+          </Button>
         </div>
       </div>
     </section>

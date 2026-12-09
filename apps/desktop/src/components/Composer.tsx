@@ -1,5 +1,3 @@
-import { FeedbackMessage } from './ui/FeedbackMessage';
-import { IconButton } from './ui/IconButton';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { ArrowUp, Check, X } from 'lucide-react';
@@ -11,7 +9,9 @@ import { useShell } from '../contexts/ShellContext';
 import { useComposing } from '../hooks/useComposing';
 import { focusWithoutScroll } from '../lib/focus';
 import { contentLimit } from '../lib/mark';
-import { draftTitle, ollamaReady } from '../services/ollama';
+import { draftTitle } from '../services/ollama';
+import { Button } from './ui/Button';
+import { FeedbackMessage } from './ui/FeedbackMessage';
 
 type Props = {
   top: number;
@@ -22,7 +22,6 @@ type Props = {
 export const Composer = ({ top, onHeight, onClose }: Props) => {
   const [error, setError] = useState('');
   const [drafting, setDrafting] = useState(false);
-  const [ollama, setOllama] = useState(false);
 
   const { expanded } = useShell();
   const { marks, ready, pending } = useMarks();
@@ -90,16 +89,6 @@ export const Composer = ({ top, onHeight, onClose }: Props) => {
   }, [onHeight]);
 
   useEffect(() => {
-    let active = true;
-    void ollamaReady().then(ready => {
-      if (active) setOllama(ready);
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  useEffect(() => {
     if (expanded && !document.querySelector('dialog[open]') && !busy)
       focusWithoutScroll(inputRef.current);
   }, [editing, busy, expanded]);
@@ -115,18 +104,18 @@ export const Composer = ({ top, onHeight, onClose }: Props) => {
       <div className="composer-target">
         <span>{editing ? '이 맥락 수정' : selected ? '이 맥락에 연결하기' : '새 맥락 남기기'}</span>
         {editing && (
-          <button type="button" className="cancel-edit" disabled={busy} onClick={cancelEdit}>
+          <Button type="button" className="cancel-edit" disabled={busy} onClick={cancelEdit}>
             취소
-          </button>
+          </Button>
         )}
-        <IconButton
+        <Button
+          variant="icon"
           className="close-composer"
           disabled={busy}
           aria-label="입력 닫기 · 초안 유지"
           onClick={onClose}
-        >
-          <X size={14} />
-        </IconButton>
+          icon={<X size={14} />}
+        />
       </div>
       {selected && (
         <ContextDetail
@@ -160,30 +149,17 @@ export const Composer = ({ top, onHeight, onClose }: Props) => {
             }
           }}
         />
-        <button
+        <Button
           className="send-button"
           type="submit"
           disabled={busy || !ready || !prompt.trim()}
           aria-label={editing ? '수정 저장' : '맥락 저장'}
+          icon={!busy ? editing ? <Check size={17} /> : <ArrowUp size={18} /> : undefined}
         >
-          {busy ? (
-            <span className="saving-dot">…</span>
-          ) : editing ? (
-            <Check size={17} />
-          ) : (
-            <ArrowUp size={18} />
-          )}
-        </button>
+          {busy && <span className="saving-dot">…</span>}
+        </Button>
       </div>
-      {error && (
-        <FeedbackMessage variant="error">
-          {error}
-        </FeedbackMessage>
-      )}
-      <div className="composer-note">
-        <span>{ollama ? '원문 저장 · 제목은 Ollama' : '원문 저장 · 첫 줄이 제목'}</span>
-        <span>Shift + Enter 줄바꿈</span>
-      </div>
+      {error && <FeedbackMessage variant="error">{error}</FeedbackMessage>}
     </form>
   );
 };

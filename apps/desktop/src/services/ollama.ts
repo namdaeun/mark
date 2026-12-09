@@ -4,19 +4,6 @@ const endpoint = 'http://127.0.0.1:11434';
 
 export const ollamaModel = 'qwen2.5:3b';
 
-export const ollamaReady = async () => {
-  try {
-    const response = await fetch(`${endpoint}/api/tags`, { signal: AbortSignal.timeout(800) });
-    if (!response.ok) return false;
-    const body = (await response.json()) as { models?: { name: string }[] };
-    return (
-      body.models?.some(model => model.name.split(':')[0] === ollamaModel.split(':')[0]) ?? false
-    );
-  } catch {
-    return false;
-  }
-};
-
 export const draftTitle = async (content: string, parentTitle?: string) => {
   const fallback = firstLineTitle(content);
   try {

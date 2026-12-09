@@ -1,5 +1,3 @@
-import { MapNode } from './MapNode';
-import { FeedbackMessage } from './ui/FeedbackMessage';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { useMarkActions, useMarks } from '../contexts/MarksContext';
@@ -8,6 +6,9 @@ import { Composer } from './Composer';
 import { MapToolbar } from './MapToolbar';
 import { useShell } from '../contexts/ShellContext';
 import { focusWithoutScroll } from '../lib/focus';
+import { MapNode } from './MapNode';
+import { FeedbackMessage } from './ui/FeedbackMessage';
+import { Button } from './ui/Button';
 
 export const MindMap = () => {
   const [zoom, setZoom] = useState(1);
@@ -100,16 +101,16 @@ export const MindMap = () => {
                 })}
               </svg>
               {selected && (
-                <button
+                <Button
+                    icon={<ArrowLeft size={12} />}
                   className="map-parent"
                   disabled={pending}
                   style={{ left: 100, top: 16 }}
                   title={parent?.title ?? '나의 맥락 · 모음'}
                   onClick={() => dispatch({ type: 'select', id: parent?.id ?? null })}
                 >
-                  <ArrowLeft size={12} />
                   <span>{parent?.title ?? '나의 맥락 · 모음'}</span>
-                </button>
+                </Button>
               )}
               <MapNode
                 key={`center:${selectedId ?? 'root'}`}
