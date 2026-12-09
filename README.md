@@ -1,7 +1,5 @@
 # mark
 
-<img src="assets/brand/mark-wordmark.png" alt="mark" width="260" />
-
 **한 번 이해한 것을, 다음 개발에도.**
 
 개발하며 알아낸 제품 규칙과 결정, 그 근거를 남기고 다음 작업에서 다시 꺼내 쓰는 데스크톱 앱입니다. 별도 시연은 필요하지 않습니다.
@@ -12,13 +10,18 @@
 
 평소에는 mark 로고만 표시됩니다.
 
-<img src="docs/images/mark-floating.jpg" alt="노란 형광펜 위의 작은 mark 오브젝트" width="224" />
+<img width="181" height="111" alt="스크린샷 2026-12-09 오후 8 43 48" src="https://github.com/user-attachments/assets/b949cd4a-ab45-4199-a78e-eedf5d26ad0e" />
 
 ### 맥락 지도와 프롬프트
 
-맥락 노드를 선택하면 바로 아래에 입력창이 열립니다. 아래 이미지는 동일한 React UI의 **브라우저 미리보기**를 캡처한 것으로, 네이티브 창 배치와 투명 효과는 포함하지 않습니다.
+맥락 노드를 선택하면 바로 아래에 입력창이 열립니다.
 
-<img src="docs/images/mark-context-panel.jpg" alt="선택한 맥락과 그 아래 펼쳐진 프롬프트 입력창" width="400" />
+
+<img width="418" height="382" alt="스크린샷 2026-12-09 오후 8 42 41" src="https://github.com/user-attachments/assets/40ce6655-ac60-4f75-a3f9-5d212a6c5372" />
+
+<img width="419" height="321" alt="스크린샷 2026-12-09 오후 8 46 13" src="https://github.com/user-attachments/assets/fe9794f5-e2dd-4dff-a410-1e247bddcca7" />
+
+
 
 #### 폴더 구조
 
