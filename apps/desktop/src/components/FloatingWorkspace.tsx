@@ -1,3 +1,4 @@
+import { IconButton } from './ui/IconButton';
 import { useCallback, useEffect, useRef } from 'react';
 import type { CSSProperties } from 'react';
 import { ChevronDown } from 'lucide-react';
@@ -37,6 +38,7 @@ export const FloatingWorkspace = () => {
         event.preventDefault();
         if (composerOpen) {
           if (isSaving()) return;
+
           dispatch({ type: 'composer', open: false });
           focusWithoutScroll(panelRef.current?.querySelector<HTMLButtonElement>('.center-node'));
         } else shell.collapse();
@@ -91,15 +93,13 @@ export const FloatingWorkspace = () => {
         >
           <div className="panel-grip">
             <span aria-hidden="true" />
-            <button
-              type="button"
-              className="icon-button"
+            <IconButton
               onClick={shell.collapse}
               aria-label="mark 접기"
               title="접기"
             >
               <ChevronDown size={16} />
-            </button>
+            </IconButton>
           </div>
           <div className="shell">
             <MindMap />

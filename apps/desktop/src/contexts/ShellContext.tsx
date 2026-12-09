@@ -1,4 +1,10 @@
 import { createContext, useContext } from 'react';
 
-export const ShellContext = createContext({ expanded: true, collapse: () => {} });
+type Shell = {
+  expanded: boolean;
+  collapse(): void;
+};
+
+export const ShellContext = createContext<Shell>({ expanded: true, collapse() {} });
+
 export const useShell = () => useContext(ShellContext);

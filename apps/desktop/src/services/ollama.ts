@@ -1,6 +1,7 @@
 import { firstLineTitle, nodeTitleLimit } from '../lib/mark';
 
 const endpoint = 'http://127.0.0.1:11434';
+
 export const ollamaModel = 'qwen2.5:3b';
 
 export const ollamaReady = async () => {

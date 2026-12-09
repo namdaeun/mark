@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import '../types/shell';
 
+type Point = { x: number; y: number };
+
 const native = window.markShell;
+
 export const useFloatingShell = (onCollapse?: () => void) => {
   const [expanded, setExpanded] = useState(false);
   const [size, setSize] = useState(() => ({
@@ -20,15 +23,18 @@ export const useFloatingShell = (onCollapse?: () => void) => {
     },
     [onCollapse],
   );
+
   const collapse = useCallback(() => {
     receiveVisibility(false);
     if (native) void native.collapse();
   }, [receiveVisibility]);
+
   const toggle = useCallback(() => {
     if (native) void native.toggle();
     else receiveVisibility(!expanded);
   }, [expanded, receiveVisibility]);
-  const move = useCallback((delta: { x: number; y: number }) => {
+
+  const move = useCallback((delta: Point) => {
     setPosition(value => ({
       x: Math.max(0, Math.min(value.x + delta.x, window.innerWidth - 112)),
       y: Math.max(0, Math.min(value.y + delta.y, window.innerHeight - 56)),
@@ -48,6 +54,7 @@ export const useFloatingShell = (onCollapse?: () => void) => {
 
   useEffect(() => {
     if (!native) return;
+
     let active = true;
     let receivedEvent = false;
     const unsubscribe = native.onPanelVisibility(visible => {
@@ -65,8 +72,10 @@ export const useFloatingShell = (onCollapse?: () => void) => {
       unsubscribe();
     };
   }, [receiveVisibility]);
+
   useEffect(() => {
     if (native) return;
+
     const resize = () => {
       setSize({ width: window.innerWidth, height: window.innerHeight });
       setPosition(value => ({

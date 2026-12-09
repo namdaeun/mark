@@ -9,10 +9,12 @@ type MarksActions = {
   saveMark(input: MarkInput, id?: string): Promise<Mark | null>;
   isSaving(): boolean;
 };
+type Props = { children: ReactNode };
+
 const StateContext = createContext<MarksState | null>(null);
 const ActionsContext = createContext<MarksActions | null>(null);
 
-export const MarksProvider = ({ children }: { children: ReactNode }) => {
+export const MarksProvider = ({ children }: Props) => {
   const [marks, setMarks] = useState<Mark[]>([]);
   const [ready, setReady] = useState(false);
   const [loadError, setLoadError] = useState('');
@@ -22,6 +24,7 @@ export const MarksProvider = ({ children }: { children: ReactNode }) => {
 
   const saveMark = useCallback(async (input: MarkInput, id?: string) => {
     if (saving.current) return null;
+
     saving.current = true;
     setPending(true);
     try {
@@ -35,6 +38,7 @@ export const MarksProvider = ({ children }: { children: ReactNode }) => {
       setPending(false);
     }
   }, []);
+
   const actions = useMemo(() => ({ saveMark, isSaving: () => saving.current }), [saveMark]);
   const state = useMemo(
     () => ({ marks, ready, pending, loadError }),
@@ -67,5 +71,6 @@ export const MarksProvider = ({ children }: { children: ReactNode }) => {
 };
 
 export const useMarks = () => useRequiredContext(StateContext, 'useMarks requires MarksProvider');
+
 export const useMarkActions = () =>
   useRequiredContext(ActionsContext, 'useMarkActions requires MarksProvider');

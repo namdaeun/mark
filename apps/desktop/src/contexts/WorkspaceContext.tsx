@@ -14,12 +14,15 @@ type WorkspaceAction =
   | { type: 'composer'; open: boolean }
   | { type: 'edit'; editing: boolean }
   | { type: 'search'; open: boolean };
+type Props = { children: ReactNode };
+
 const initialState: WorkspaceState = {
   selectedId: null,
   composerOpen: false,
   editing: false,
   searchOpen: false,
 };
+
 const reducer = (state: WorkspaceState, action: WorkspaceAction): WorkspaceState => {
   switch (action.type) {
     case 'select':
@@ -40,9 +43,11 @@ const reducer = (state: WorkspaceState, action: WorkspaceAction): WorkspaceState
       return { ...state, searchOpen: action.open };
   }
 };
+
 const StateContext = createContext<WorkspaceState | null>(null);
 const DispatchContext = createContext<Dispatch<WorkspaceAction> | null>(null);
-export const WorkspaceProvider = ({ children }: { children: ReactNode }) => {
+
+export const WorkspaceProvider = ({ children }: Props) => {
   const [state, dispatch] = useReducer(reducer, initialState);
 
   return (
@@ -51,7 +56,9 @@ export const WorkspaceProvider = ({ children }: { children: ReactNode }) => {
     </DispatchContext.Provider>
   );
 };
+
 export const useWorkspace = () =>
   useRequiredContext(StateContext, 'useWorkspace requires WorkspaceProvider');
+
 export const useWorkspaceDispatch = () =>
   useRequiredContext(DispatchContext, 'useWorkspaceDispatch requires WorkspaceProvider');

@@ -3,19 +3,15 @@ import { Check, Copy, Pencil } from 'lucide-react';
 import type { Mark } from '../types/mark';
 import { copyMark } from '../services/markRepository';
 
-export const ContextDetail = ({
-  mark,
-  locked,
-  editing,
-  onEdit,
-  onError,
-}: {
+type Props = {
   mark: Mark;
   locked: boolean;
   editing: boolean;
   onEdit(): void;
   onError(message: string): void;
-}) => {
+};
+
+export const ContextDetail = ({ mark, locked, editing, onEdit, onError }: Props) => {
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {

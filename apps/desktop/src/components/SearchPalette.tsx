@@ -1,3 +1,5 @@
+import { FeedbackMessage } from './ui/FeedbackMessage';
+import { IconButton } from './ui/IconButton';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { useShell } from '../contexts/ShellContext';
@@ -41,6 +43,7 @@ const SearchDialog = () => {
 
   const choose = (id: string) => {
     if (isSaving()) return;
+
     close();
     dispatch({ type: 'select', id });
     requestAnimationFrame(() => {
@@ -50,7 +53,9 @@ const SearchDialog = () => {
 
   useEffect(() => {
     const dialog = dialogRef.current;
+
     if (!dialog) return;
+
     previousFocus.current = document.activeElement as HTMLElement | null;
     dialog.showModal();
     inputRef.current?.focus();
@@ -70,6 +75,7 @@ const SearchDialog = () => {
       onCompositionEnd={ime.end}
       onClick={event => {
         if (event.target !== event.currentTarget) return;
+
         const bounds = event.currentTarget.getBoundingClientRect();
         if (
           event.clientX < bounds.left ||
@@ -108,6 +114,7 @@ const SearchDialog = () => {
           }}
           onKeyDown={event => {
             if (ime.active(event)) return;
+
             if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
               event.preventDefault();
               if (matches.length)
@@ -123,9 +130,9 @@ const SearchDialog = () => {
             }
           }}
         />
-        <button className="icon-button" aria-label="검색 닫기" onClick={close}>
+        <IconButton aria-label="검색 닫기" onClick={close}>
           <X size={15} />
-        </button>
+        </IconButton>
       </div>
       <div id="search-results" className="palette-results" role="listbox" aria-label="검색 결과">
         {matches.map((mark, index) => (
@@ -144,9 +151,9 @@ const SearchDialog = () => {
         ))}
       </div>
       {!matches.length && (
-        <p className="empty-text" role="status">
+        <FeedbackMessage variant="status">
           {query.trim() ? '일치하는 맥락이 없어요.' : '아직 저장한 맥락이 없어요.'}
-        </p>
+        </FeedbackMessage>
       )}
       <div className="palette-hint">
         <span>↑↓ 이동 · Enter 열기</span>

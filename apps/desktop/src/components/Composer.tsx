@@ -1,3 +1,5 @@
+import { FeedbackMessage } from './ui/FeedbackMessage';
+import { IconButton } from './ui/IconButton';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { ArrowUp, Check, X } from 'lucide-react';
@@ -11,15 +13,13 @@ import { focusWithoutScroll } from '../lib/focus';
 import { contentLimit } from '../lib/mark';
 import { draftTitle, ollamaReady } from '../services/ollama';
 
-export const Composer = ({
-  top,
-  onHeight,
-  onClose,
-}: {
+type Props = {
   top: number;
   onHeight(height: number): void;
   onClose(): void;
-}) => {
+};
+
+export const Composer = ({ top, onHeight, onClose }: Props) => {
   const [error, setError] = useState('');
   const [drafting, setDrafting] = useState(false);
   const [ollama, setOllama] = useState(false);
@@ -40,9 +40,11 @@ export const Composer = ({
   const ime = useComposing();
 
   const busy = pending || drafting;
+
   const save = async (event?: FormEvent) => {
     event?.preventDefault();
     if (!ready || !prompt.trim() || isSaving() || drafting) return;
+
     setError('');
     setDrafting(true);
     try {
@@ -59,6 +61,7 @@ export const Composer = ({
         editing ? selected?.id : undefined,
       );
       if (!item) return;
+
       clearDraft();
       dispatch({ type: 'saved', id: item.id });
     } catch (cause) {
@@ -67,6 +70,7 @@ export const Composer = ({
       setDrafting(false);
     }
   };
+
   const cancelEdit = () => {
     clearDraft();
     setError('');
@@ -75,13 +79,16 @@ export const Composer = ({
 
   useEffect(() => {
     const node = formRef.current;
+
     if (!node) return;
+
     const measure = () => onHeight(node.offsetHeight);
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(node);
     return () => observer.disconnect();
   }, [onHeight]);
+
   useEffect(() => {
     let active = true;
     void ollamaReady().then(ready => {
@@ -91,6 +98,7 @@ export const Composer = ({
       active = false;
     };
   }, []);
+
   useEffect(() => {
     if (expanded && !document.querySelector('dialog[open]') && !busy)
       focusWithoutScroll(inputRef.current);
@@ -111,15 +119,14 @@ export const Composer = ({
             취소
           </button>
         )}
-        <button
-          type="button"
-          className="icon-button close-composer"
+        <IconButton
+          className="close-composer"
           disabled={busy}
           aria-label="입력 닫기 · 초안 유지"
           onClick={onClose}
         >
           <X size={14} />
-        </button>
+        </IconButton>
       </div>
       {selected && (
         <ContextDetail
@@ -169,9 +176,9 @@ export const Composer = ({
         </button>
       </div>
       {error && (
-        <p className="error" role="alert">
+        <FeedbackMessage variant="error">
           {error}
-        </p>
+        </FeedbackMessage>
       )}
       <div className="composer-note">
         <span>{ollama ? '원문 저장 · 제목은 Ollama' : '원문 저장 · 첫 줄이 제목'}</span>

@@ -5,10 +5,9 @@ import { FloatingWorkspace } from './components/FloatingWorkspace';
 import { NativeMarkWidget } from './components/MarkWidget';
 import './types/shell';
 
-const App = () => {
-  if (window.markShell?.surface === 'widget') {
-    return <NativeMarkWidget />;
-  }
+export const App = () => {
+  if (window.markShell?.surface === 'widget') return <NativeMarkWidget />;
+
   return (
     <MarksProvider>
       <WorkspaceProvider>
@@ -19,5 +18,3 @@ const App = () => {
     </MarksProvider>
   );
 };
-
-export default App;

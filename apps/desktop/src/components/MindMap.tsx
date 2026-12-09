@@ -1,3 +1,5 @@
+import { MapNode } from './MapNode';
+import { FeedbackMessage } from './ui/FeedbackMessage';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { useMarkActions, useMarks } from '../contexts/MarksContext';
@@ -30,12 +32,14 @@ export const MindMap = () => {
 
   const closeComposer = useCallback(() => {
     if (isSaving()) return;
+
     dispatch({ type: 'composer', open: false });
     focusWithoutScroll(centerRef.current);
   }, [dispatch, isSaving]);
 
   useEffect(() => {
     if (!expanded || document.querySelector('dialog[open]')) return;
+
     viewportRef.current?.scrollTo({
       top: composerOpen ? Math.max(0, rootY * zoom - 12) : 0,
       left: 0,
@@ -47,9 +51,9 @@ export const MindMap = () => {
     <>
       <MapToolbar zoom={zoom} onZoom={setZoom} />
       {loadError && (
-        <p className="error global-error" role="alert">
+        <FeedbackMessage variant="error" className="global-error">
           {loadError}
-        </p>
+        </FeedbackMessage>
       )}
       <div
         className="map-viewport"
@@ -59,9 +63,9 @@ export const MindMap = () => {
         aria-label="맥락 지도. 스크롤해서 연결한 맥락을 탐색하세요."
       >
         {!ready ? (
-          <p className="empty-text" role="status">
+          <FeedbackMessage variant="status">
             불러오는 중이에요.
-          </p>
+          </FeedbackMessage>
         ) : (
           <div className="map-size" style={{ width: 340 * zoom, height: canvasHeight * zoom }}>
             <div
@@ -107,10 +111,10 @@ export const MindMap = () => {
                   <span>{parent?.title ?? '나의 맥락 · 모음'}</span>
                 </button>
               )}
-              <button
+              <MapNode
                 key={`center:${selectedId ?? 'root'}`}
                 ref={centerRef}
-                className={`map-node center-node ${selected ? '' : 'collection-node'}`}
+                className={`center-node ${selected ? '' : 'collection-node'}`}
                 disabled={pending}
                 aria-current="true"
                 aria-expanded={composerOpen}
@@ -120,13 +124,11 @@ export const MindMap = () => {
                 onClick={() =>
                   composerOpen ? closeComposer() : dispatch({ type: 'composer', open: true })
                 }
-              >
-                <span>{selected?.title ?? '나의 맥락'}</span>
-                {!selected && <small>맥락 모음</small>}
-              </button>
+                label={selected?.title ?? '나의 맥락'}
+                description={!selected ? '맥락 모음' : undefined}
+              />
               {children.map((child, index) => (
-                <button
-                  className="map-node"
+                <MapNode
                   key={child.id}
                   disabled={pending}
                   title={child.title}
@@ -135,9 +137,8 @@ export const MindMap = () => {
                     top: childY + Math.floor(index / 2) * 80,
                   }}
                   onClick={() => dispatch({ type: 'select', id: child.id })}
-                >
-                  <span>{child.title}</span>
-                </button>
+                  label={child.title}
+                />
               ))}
               {composerOpen && (
                 <Composer

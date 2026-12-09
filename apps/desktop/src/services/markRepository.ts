@@ -11,9 +11,8 @@ const validate = (input: MarkInput, items: Mark[], id?: string) => {
     !input.content.trim() ||
     input.content.length > contentLimit ||
     input.source.length > sourceLimit
-  ) {
+  )
     throw new Error('내용을 확인해주세요. 최대 20,000자까지 저장할 수 있어요.');
-  }
   let ancestor = input.parentId;
   const visited = new Set<string>(id ? [id] : []);
   while (ancestor) {

@@ -1,4 +1,4 @@
-export interface ShellBridge {
+export type ShellBridge = {
   surface: 'widget' | 'panel';
   toggle(): Promise<void>;
   collapse(): Promise<void>;
@@ -9,7 +9,7 @@ export interface ShellBridge {
   menu(): void;
   getPanelVisible(): Promise<boolean>;
   onPanelVisibility(listener: (visible: boolean) => void): () => void;
-}
+};
 
 declare global {
   interface Window {

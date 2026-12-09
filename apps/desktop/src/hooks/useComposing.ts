@@ -8,12 +8,15 @@ type ImeEvent = {
 
 export const useComposing = () => {
   const composing = useRef(false);
+
   const start = useCallback(() => {
     composing.current = true;
   }, []);
+
   const end = useCallback(() => {
     composing.current = false;
   }, []);
+
   const active = useCallback(
     (event?: ImeEvent) =>
       composing.current ||

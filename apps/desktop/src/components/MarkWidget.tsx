@@ -17,16 +17,22 @@ export const MarkWidget = ({ expanded = false, onToggle, onMove, native }: Props
 
   const down = (event: PointerEvent<HTMLButtonElement>) => {
     if (event.button !== 0) return;
+
     const point = { x: event.screenX, y: event.screenY };
+
     gesture.current = { start: point, last: point, dragged: false };
     suppressClick.current = false;
     event.currentTarget.setPointerCapture(event.pointerId);
     native?.beginDrag();
   };
+
   const move = (event: PointerEvent<HTMLButtonElement>) => {
     const current = gesture.current;
+
     if (!current) return;
+
     const point = { x: event.screenX, y: event.screenY };
+
     if (Math.hypot(point.x - current.start.x, point.y - current.start.y) >= 4)
       current.dragged = true;
     if (current.dragged) {
@@ -35,18 +41,23 @@ export const MarkWidget = ({ expanded = false, onToggle, onMove, native }: Props
     }
     current.last = point;
   };
+
   const finish = (event: PointerEvent<HTMLButtonElement>) => {
     if (!gesture.current) return;
+
     suppressClick.current = gesture.current.dragged || event.type === 'pointercancel';
     gesture.current = null;
     native?.endDrag();
+
     const bounds = event.currentTarget.getBoundingClientRect();
+
     native?.setPointerInside(
       event.clientX >= bounds.left &&
         event.clientX <= bounds.right &&
         event.clientY >= bounds.top &&
         event.clientY <= bounds.bottom,
     );
+
     if (event.currentTarget.hasPointerCapture(event.pointerId))
       event.currentTarget.releasePointerCapture(event.pointerId);
   };

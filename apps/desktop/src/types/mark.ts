@@ -9,12 +9,12 @@ export type Mark = {
 
 export type MarkInput = Pick<Mark, 'title' | 'content' | 'source' | 'parentId'>;
 
-export interface DesktopBridge {
+export type DesktopBridge = {
   list(): Promise<Mark[]>;
   create(input: MarkInput): Promise<Mark>;
   update(id: string, input: MarkInput): Promise<Mark>;
   copy(text: string): Promise<void>;
-}
+};
 
 declare global {
   interface Window {
