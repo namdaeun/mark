@@ -14,6 +14,9 @@ importers:
 
   apps/desktop:
     dependencies:
+      '@fontsource-variable/pretendard':
+        specifier: ^5.2.2
+        version: 5.2.2
       lucide-react:
         specifier: ^0.468.0
         version: 0.468.0(react@19.3.1)
@@ -291,6 +294,9 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource-variable/pretendard@5.2.2':
+    resolution: {integrity: sha512-vFDCozlvd/xfBuxAFmVAczdfgNrbbqjtMJRIYh7D/tQ3fQXF0WA3Umh6bQjTIgGACeSDsoe9KwQJJ2DBhv/isw==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -905,6 +911,8 @@ snapshots:
 
   '@esbuild/win32-x64@0.25.12':
     optional: true
+
+  '@fontsource-variable/pretendard@5.2.2': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
